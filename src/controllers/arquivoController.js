@@ -19,6 +19,7 @@ const uploadArquivo = (tipo) => async (req, res) => {
 
         return res.status(200).json({ message: `${tipo} enviado com sucesso!`, url: data[tipo] });
     } catch (error) {
+        console.error(`Erro ao fazer upload do ${tipo}:`, error);
         return res.status(500).json({ error: `Erro ao fazer upload do ${tipo}.` });
     }
 };
@@ -34,6 +35,7 @@ const buscarArquivo = (tipo) => async (req, res) => {
 
         return res.status(200).json({ url: exemplo[tipo] });
     } catch (error) {
+        console.error(`Erro ao buscar ${tipo}:`, error);
         return res.status(500).json({ error: `Erro ao buscar ${tipo}.` });
     }
 };
@@ -53,6 +55,7 @@ const deletarArquivo = (tipo) => async (req, res) => {
 
         return res.status(200).json({ message: `${tipo} removido com sucesso!` });
     } catch (error) {
+        console.error(`Erro ao remover ${tipo}:`, error);
         return res.status(500).json({ error: `Erro ao remover ${tipo}.` });
     }
 };

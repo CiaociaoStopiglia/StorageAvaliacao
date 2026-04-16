@@ -1,19 +1,17 @@
 import prisma from '../lib/services/prismaClient.js';
 
 export default class ExemploModel {
-    constructor({ id = null, nome, estado = true, preco = null } = {}) {
+    constructor({ id = null, nome, foto = null, documento = null } = {}) {
         this.id = id;
         this.nome = nome;
-        this.estado = estado;
-        this.preco = preco;
+        this.foto = foto;
+        this.documento = documento;
     }
 
     async criar() {
         return prisma.exemplo.create({
             data: {
                 nome: this.nome,
-                estado: this.estado,
-                preco: this.preco,
             },
         });
     }
@@ -21,7 +19,11 @@ export default class ExemploModel {
     async atualizar() {
         return prisma.exemplo.update({
             where: { id: this.id },
-            data: { nome: this.nome, estado: this.estado, preco: this.preco },
+            data: {
+                nome: this.nome,
+                foto: this.foto,
+                documento: this.documento,
+            },
         });
     }
 
@@ -34,12 +36,6 @@ export default class ExemploModel {
 
         if (filtros.nome) {
             where.nome = { contains: filtros.nome, mode: 'insensitive' };
-        }
-        if (filtros.estado !== undefined) {
-            where.estado = filtros.estado === 'true';
-        }
-        if (filtros.preco !== undefined) {
-            where.preco = parseFloat(filtros.preco);
         }
 
         return prisma.exemplo.findMany({ where });
